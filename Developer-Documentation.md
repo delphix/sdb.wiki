@@ -12,7 +12,7 @@ This is a guide for people interested in developing new commands for sdb or work
 │   └── ... sdb debian packaging logic ...
 ├── sdb
 │   ├── __init__.py
-│   ├── ... sdb infrastructure code stays in this directory ...
+│   ├── ... sdb internals and command infrastructure code stays in this directory ...
 │   |
 │   ├── internal
 │   │   ├── __init__.py
@@ -60,9 +60,9 @@ This is a guide for people interested in developing new commands for sdb or work
         └── ... soon to be deprecated/replaced unit tests based on mocked values ...
 ```
 
-# Class Hierarchy - Infrastructure
+# Internal Architecture
 
-# Class Hierarchy - Commands
+# Command Infrastructure
 
 # Creating A New Command
 

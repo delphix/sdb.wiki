@@ -5,8 +5,6 @@ This is a guide for people interested in developing new commands for sdb or work
 # Directory Layout
 
 ```
-$ tree
-.
 ├── LICENSE
 ├── README.md
 ├── setup.py
@@ -33,11 +31,24 @@ $ tree
 │           ├── __init__.py
 │           ├── ... module/application-specific commands go here ...
 │           └── internal
-└── tests
+└── tests                       <----- Test-suite code
     ├── __init__.py
-    ├── integration
+    ├── integration             <----- Regression tests against an archived crash dump
+    │   ├── __init__.py
+    │   ├── infra.py                  <---- Regression test infrastructure code
+    │   ├── gen_regression_output.py  <---- Generates the data output in ./data/regression_output
+    │   ├── data
+    │   │   └── regression_output
+    │   │       └── machine-generated regression test files
+    │   ├── test_core_generic.py      <---- test cases for core sdb commands
+    │   ├── test_linux_generic.py     <---- test cases for linux-specific commands
+    │   └── test_<...module/application..>_generic.py
+    ├── __pycache__
+    │   └── __init__.cpython-36.pyc
+    └── unit
+        ├── __init__.py
+        └── ... soon to be deprecated/replaced unit tests based on mocked values ...
 ```
-
 
 # Class Hierarchy - Infrastructure
 

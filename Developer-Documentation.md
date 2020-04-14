@@ -62,6 +62,12 @@ This is a guide for people interested in developing new commands for sdb or work
 
 # Internal Architecture
 
+The debugger builds upon the [drgn](https://github.com/osandov/drgn/) debugging library, which exposes the following functionality:
+* An API that reads memory from a live kernel, running process, OS crash dumps, and application core dumps.
+* An Object Model where objects (e.g. variables, functions, etc..) from the target can be represented as Python Objects (`drgn.Object`s) containing things like type information, addresses and values in memory, etc..
+
+If you haven't already, its highly recommended for sdb developers to fire up the drgn REPL and get more familiar with the API that it provides. It is a common practice for developers writing new sdb commands to first write a script in drgn and then mold it into an sdb command.
+
 # Command Infrastructure
 
 # Creating A New Command

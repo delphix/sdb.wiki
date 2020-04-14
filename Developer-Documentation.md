@@ -75,7 +75,7 @@ The heart of sdb is in the following five files:
 4. `pipeline.py`: This Python module contains all the logic for parsing and evaluating a pipeline of commands passed to it as a string from the CLI or the REPL.
 5. `__init__.py`: The init file for the sdb Python package, which imports all four of the above files and exposes sdb's API to commands (in the `command` subdirectory) and external consumers (e.g. any file outside of the sdb repo that does `import sdb`). Consumers are discouraged to import anything else directly (`import sdb.pipeline` for example) as this may introduce cyclic dependencies in the future.
 
-The above files are important for developers doing work in the sdb infrastructure and its interface with drgn, but if your goal is to mainly write a few commands for a module or an application you probably don't need to care about them all that much. Looking at the API exposed by `__init__.py` should be enough.
+The above files are important for developers doing work in the sdb infrastructure and its interface with drgn, but if your goal is to mainly write a few commands for a module or an application you probably don't need to care about them all that much. Looking at the API exposed by `__init__.py` should be helpful enough.
 
 # Command Infrastructure
 

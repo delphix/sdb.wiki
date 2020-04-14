@@ -9,30 +9,41 @@ This is a guide for people interested in developing new commands for sdb or work
 ├── README.md
 ├── setup.py
 ├── debian
-│   └── ... <sdb debian packaging logic> ...
+│   └── ... sdb debian packaging logic ...
 ├── sdb
 │   ├── __init__.py
-│   ├── ... <sdb infrastructure code> ...
+│   ├── ... sdb infrastructure code stays in this directory ...
+│   |
 │   ├── internal
 │   │   ├── __init__.py
 │   │   ├── cli.py       <---- command line interface logic
 │   │   └── repl.py      <---- REPL logic
+│   |
 │   └── commands         <---- All SDB commands go in here
+│       |
 │       ├── __init__.py
-│       ├── ... <core sdb commands> ... <---- generic commands applicable to all/most cases go here
+│       ├── ... generic commands applicable to all/most cases go here ...
 │       ├── internal
 │       │   ├── __init__.py
-│       │   └── ... <generic helper methods> ...
+│       │   └── ... generic helper methods for all commands ...
+│       |
 │       ├── linux
 │       │   ├── __init__.py
-│       │   ├── ... <linux kernel specific commands> ...
+│       │   ├── ... linux kernel specific commands ...
 │       │   └── internal
-│       └── ... one directory per kernel module, userland application, etc... see "linux" example directory
+│       │         └── ... linux-specific command helper methods ...
+│       |
+│       |
+│       └── ... one directory per kernel module, userland application, etc...
 │           ├── __init__.py
 │           ├── ... module/application-specific commands go here ...
 │           └── internal
+│                 └── ... module/application-specific command helper methods ...
+|
+|
 └── tests                       <----- Test-suite code
     ├── __init__.py
+    |
     ├── integration             <----- Regression tests against an archived crash dump
     │   ├── __init__.py
     │   ├── infra.py                  <---- Regression test infrastructure code
@@ -43,8 +54,7 @@ This is a guide for people interested in developing new commands for sdb or work
     │   ├── test_core_generic.py      <---- test cases for core sdb commands
     │   ├── test_linux_generic.py     <---- test cases for linux-specific commands
     │   └── test_<...module/application..>_generic.py
-    ├── __pycache__
-    │   └── __init__.cpython-36.pyc
+    │
     └── unit
         ├── __init__.py
         └── ... soon to be deprecated/replaced unit tests based on mocked values ...

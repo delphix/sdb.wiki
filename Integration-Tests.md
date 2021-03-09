@@ -3,6 +3,9 @@ To setup and run the integration tests do the following from the root of the rep
 # Install pip for your Python 3 (there are multiple ways - here is the quickest for Ubuntu)
 $ sudo apt update; sudo apt install python3-pip
 
+# Optionally - Update your pip installation
+sudo python3 -m pip install -U pip
+
 # Install pre-requisite Python 3 packages through pip
 $ python3 -m pip install aws python-config pytest pytest-cov
 
